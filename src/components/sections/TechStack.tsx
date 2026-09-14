@@ -15,7 +15,8 @@ const TechStack: React.FC = () => {
       category: 'Backend',
       color: 'from-green-500 to-emerald-500',
       technologies: [
-        { name: 'Java', level: 65, icon: '☕' }
+        { name: 'Java', level: 65, icon: '☕' },
+        { name: 'Python', level: 70, icon: '🐍' }
       ]
     },
     {

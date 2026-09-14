@@ -200,7 +200,7 @@ const Hero: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 0.8 }}
           >
-            {['HTML', 'Java', 'PHP', 'C', 'Canva', 'Alight motion'].map((skill, index) => (
+            {['HTML', 'Java', 'Python','PHP', 'C', 'Canva', 'Alight motion'].map((skill, index) => (
               <motion.span
                 key={skill}
                 className="px-4 py-2 bg-gray-800/80 backdrop-blur-sm rounded-full text-sm font-medium text-gray-300 border border-gray-600"

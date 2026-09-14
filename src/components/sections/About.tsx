@@ -93,15 +93,15 @@ const About: React.FC = () => {
             {/* Quick Stats */}
             <div className="grid grid-cols-2 gap-6 pt-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">0</div>
+                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">3</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Projects Completed</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">6.9</div>
-                <div className="text-sm text-gray-600 dark:text-gray-400">Current GPA</div>
+                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">8.2</div>
+                <div className="text-sm text-gray-600 dark:text-gray-400">Current CGPA</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">1</div>
+                <div className="text-2xl font-bold text-primary-600 dark:text-primary-400">2</div>
                 <div className="text-sm text-gray-600 dark:text-gray-400">Years Learning</div>
               </div>
               <div className="text-center">

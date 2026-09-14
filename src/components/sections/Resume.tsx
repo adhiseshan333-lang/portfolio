@@ -1,6 +1,6 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import { Calendar, MapPin, Download, Book } from 'lucide-react'
+import { Calendar, MapPin, Download, Book, ExternalLink, Github } from 'lucide-react'
 
 const Resume: React.FC = () => {
   const education = [
@@ -9,41 +9,42 @@ const Resume: React.FC = () => {
       school: 'KPR College of Arts and Science and Research',
       location: 'Coimbatore, Tamil Nadu, India',
       period: '2025 - Present',
-      gpa: '6.9',
+      gpa: '8.2',
       relevant: [
         'C',
         'Java',
+        'Python',
         'Internet Basics',
-        'Digital Fundamentals and Computer Architecture'
+        'Digital Fundamentals and Computer Architecture',
+        'Data Structures',
+        'Machine Learning'
         ]
     }
   ]
 
-  // Projects and certifications data commented out since sections are not displayed
-  // const projects = [
-  //   {
-  //     name: 'Portfolio Website',
-  //     description: 'A responsive portfolio website built with React, TypeScript, and Tailwind CSS featuring dark mode, animations, and modern design.',
-  //     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-  //     period: '2024',
-  //     github: `https://github.com/${import.meta.env.VITE_GITHUB_USERNAME}/portfolio`,
-  //     demo: 'https://yourportfolio.com'
-  //   },
-  //   {
-  //     name: 'Task Management App',
-  //     description: 'A full-stack web application for task management with user authentication, CRUD operations, and real-time updates.',
-  //     technologies: ['Node.js', 'Express', 'MongoDB', 'React'],
-  //     period: '2024',
-  //     github: `https://github.com/${import.meta.env.VITE_GITHUB_USERNAME}/task-app`
-  //   },
-  //   {
-  //     name: 'Weather Dashboard',
-  //     description: 'A weather application that displays current weather and forecasts using external APIs with a clean, intuitive interface.',
-  //     technologies: ['JavaScript', 'HTML/CSS', 'Weather API'],
-  //     period: '2023',
-  //     github: `https://github.com/${import.meta.env.VITE_GITHUB_USERNAME}/weather-app`
-  //   }
-  // ]
+  const projects = [
+    {
+      name: 'Weather Tracker App',
+      description: 'A weather tracking application that fetches and displays current weather details with a simple, user-friendly interface.',
+      technologies: ['Java', 'API Integration'],
+      github: 'https://github.com/adhiseshan333-lang/weatherTrackerApp',
+      type: 'Solo Project'
+    },
+    {
+      name: 'Student Registration App',
+      description: 'A student registration system to manage student records and streamline registration workflows.',
+      technologies: ['Java', 'Database'],
+      github: 'https://github.com/adhiseshan333-lang/StudentRegistrationApp',
+      type: 'Solo Project'
+    },
+    {
+      name: 'Cat vs Dog Image Classifier',
+      description: 'A machine learning image classification project where I contributed in collaboration with a teammate.',
+      technologies: ['Python', 'Machine Learning'],
+      github: 'https://github.com/ashwinkiddo/cat_vs_dog_image_classifier',
+      type: 'Collaborative Project'
+    }
+  ]
 
   // const certifications = [
   //   {
@@ -95,7 +96,7 @@ const Resume: React.FC = () => {
             Resume & Experience
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto mb-8">
-            My academic background, projects, and certifications that showcase my journey in computer science.
+            My academic background and completed projects that showcase my journey in computer science.
           </p>
           
           <a
@@ -151,7 +152,7 @@ const Resume: React.FC = () => {
                 </div>
                 <div className="mt-4 md:mt-0">
                   <div className="text-lg font-semibold text-primary-600 dark:text-primary-400">
-                    GPA: {edu.gpa}
+                    CGPA: {edu.gpa}
                   </div>
                 </div>
               </div>
@@ -175,7 +176,7 @@ const Resume: React.FC = () => {
           ))}
         </motion.div>
 
-        {/* Projects
+        {/* Projects */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -188,7 +189,7 @@ const Resume: React.FC = () => {
             className="text-2xl font-semibold text-gray-900 dark:text-white mb-8 flex items-center gap-2"
           >
             <ExternalLink size={24} className="text-primary-600 dark:text-primary-400" />
-            Projects
+            Completed Projects
           </motion.h3>
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -199,13 +200,13 @@ const Resume: React.FC = () => {
                 className="card group hover:scale-105 transition-all duration-300"
                 whileHover={{ y: -5 }}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <h4 className="text-lg font-semibold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors leading-snug">
                     {project.name}
                   </h4>
-                  <div className="text-sm text-gray-500 dark:text-gray-400">
-                    {project.period}
-                  </div>
+                  <span className="shrink-0 px-2 py-1 rounded-full text-xs bg-primary-50 text-primary-700 dark:bg-primary-900 dark:text-primary-300">
+                    {project.type}
+                  </span>
                 </div>
                 
                 <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 leading-relaxed">
@@ -223,30 +224,22 @@ const Resume: React.FC = () => {
                   ))}
                 </div>
                 
-                <div className="flex gap-3">
+                <div className="flex gap-3 pt-1">
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                    className="inline-flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors text-sm font-medium"
                   >
-                    <ExternalLink size={18} />
+                    <Github size={16} />
+                    View Repository
+                    <ExternalLink size={14} />
                   </a>
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-gray-600 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
-                    >
-                      <ExternalLink size={18} />
-                    </a>
-                  )}
                 </div>
               </motion.div>
             ))}
           </div>
-        </motion.div> */}
+        </motion.div>
 
         {/* Certifications
         <motion.div
